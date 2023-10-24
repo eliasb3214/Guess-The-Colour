@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Guess The Colour</title>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" type="text/css" href="css/gameboard.css">
+    <link rel="stylesheet" type="text/css" href="css/highscore.css">
+    <link rel="stylesheet" type="text/css" href="css/layout.css">
+    <link rel="stylesheet" type="text/css" href="css/mobile.css">
+    <link rel="stylesheet" type="text/css" href="css/setup.css">
+    <script src="js/cheatcode.js"></script>
+    <script src="js/gameboard.js"></script>
+    <script src="js/highscore.js"></script>
+    <script src="js/setup.js"></script>
+</head>
+
+<body>
+    <main>
+        <section id="header">
+            <h1>Elias & Darina's Colours Game</h1>
+        </section>
+
+        <section id="setup">
+            <h2>Game Setup</h2>
+            <label for="name">Player Name</label>
+            <input type="text" minlength="5" pattern="[A-Za-z]+" name="name" required>
+            <label for="size">Game Board Size</label>
+            <input type="number" name="size" min="3" max="7" required>
+            <label for="colour">Colour</label>
+            <select>
+                <option value="red">Red</option>
+                <option value="blue">Blue</option>
+                <option value="green">Green</option>
+                <option value="yellow">Yellow</option>
+            </select>
+            <label for="difficulty">Difficulty</label>
+            <input type="range" name="difficulty" min="0" max="3" required>
+            <button name="start game" type="submit" value="Start Game">Start Game!</button>
+        </section>
+
+        <section id="gameboard">
+
+        </section>
+
+        <section id="highscore">
+
+        </section>
+    </main>
+    <footer>
+        <p>Elias Dif & Darina Hojeij</p>
+        <p>Fall 2023</p>
+    </footer>
+</body>
+
+</html>
