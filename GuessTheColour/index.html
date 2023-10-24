@@ -23,19 +23,29 @@
 
         <section id="setup">
             <h2>Game Setup</h2>
-            <label for="name">Player Name</label>
-            <input type="text" minlength="5" pattern="[A-Za-z]+" name="name" required>
-            <label for="size">Game Board Size</label>
-            <input type="number" name="size" min="3" max="7" required>
-            <label for="colour">Colour</label>
-            <select>
-                <option value="red">Red</option>
-                <option value="blue">Blue</option>
-                <option value="green">Green</option>
-                <option value="yellow">Yellow</option>
-            </select>
-            <label for="difficulty">Difficulty</label>
-            <input type="range" name="difficulty" min="0" max="3" required>
+            <div id="setupdiv">
+            <div>
+                <label for="name">Player Name</label>
+                <input type="text" minlength="5" pattern="[A-Za-z]+" name="name" required>
+            </div>
+            <div>
+                <label for="size">Game Board Size</label>
+                <input type="number" name="size" min="3" max="7" required>
+            </div>
+            <div>
+                <label for="colour">Colour</label>
+                <select>
+                    <option value="red">Red</option>
+                    <option value="blue">Blue</option>
+                    <option value="green">Green</option>
+                    <option value="yellow">Yellow</option>
+                </select>
+            </div>
+            <div>
+                <label for="difficulty">Difficulty</label>
+                <input type="range" name="difficulty" min="0" max="3" required>
+            </div>
+        </div>
             <button name="start game" type="submit" value="Start Game">Start Game!</button>
         </section>
 
