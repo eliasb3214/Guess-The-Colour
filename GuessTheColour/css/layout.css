@@ -2,7 +2,18 @@ div{
     display:flex;
     flex-direction:column;
     flex:1;
+}
+
+div div{
     background-color:rgb(231, 229, 229);
+    border-radius:10px;
+    margin:5px;
+    text-align:center;
+}
+
+main{
+    display:flex;
+    flex-direction: column;
 }
 
 #setup{
@@ -17,4 +28,19 @@ div{
 
 body {
     background-color: beige;
+}
+
+footer{
+    display:flex;
+    flex-direction:row;
+}
+
+footer p, h1{
+    flex:auto;
+    text-align:center;
+    background-color:rgb(154, 121, 189);
+}
+
+h2{
+    text-align:center;
 }
