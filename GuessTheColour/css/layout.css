@@ -1,4 +1,4 @@
-div{
+#setupdiv div{
     display:flex;
     flex-direction:column;
     flex:1;
@@ -14,6 +14,20 @@ div div{
 main{
     display:flex;
     flex-direction: column;
+    margin:0;
+}
+
+#gamediv{
+    display:flex;
+    height:500px;
+}
+
+#gameboard{
+    flex:3;
+}
+
+#highscore{
+    flex:2;
 }
 
 #setup{
@@ -28,6 +42,8 @@ main{
 
 body {
     background-color: beige;
+    height:100%;
+    margin:auto;
 }
 
 footer{
@@ -43,4 +59,8 @@ footer p, h1{
 
 h2{
     text-align:center;
+}
+
+section h1{
+    margin:auto;
 }
