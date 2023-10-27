@@ -39,7 +39,12 @@ function highlightCell(e){
     let cellsArray = document.querySelectorAll(".cells");
     cellsArray.forEach(e=>{
         e.addEventListener("click", f=>{
-            e.style.border = "2px solid red";
+            if (e.classList.contains("selectedCells")){
+                e.classList.remove("selectedCells");
+            }
+            else{
+                e.classList.add("selectedCells");
+            }
         });
     });
     
