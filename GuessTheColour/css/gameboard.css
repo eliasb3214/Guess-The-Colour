@@ -1,0 +1,15 @@
+#gameboard{
+    display:flex;
+    flex-direction:row;
+}
+
+.tableContentRow{
+    display:flex;
+    flex-direction:column;
+    flex:1;
+}
+
+.cells{
+    background-color:red;
+    flex:1;
+}
