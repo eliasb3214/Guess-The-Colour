@@ -1,0 +1,13 @@
+#highscore h2 {
+    padding: 0.5em;
+}
+#elements {
+    display: flex;
+    flex-direction: row;
+}
+#playerName {
+    width: 50%;
+}
+#Score {
+    width: 50%;
+}

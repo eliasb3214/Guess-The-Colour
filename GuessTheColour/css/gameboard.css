@@ -12,3 +12,8 @@
 .cells{
     flex:1;
 }
+
+#submitGuesses {
+    display: flex;
+    flex-direction: column;
+}
