@@ -24,10 +24,22 @@ function createTable(e){
             let b = Math.floor(Math.random() * 255);
             cells.style.backgroundColor="rgb(" + r +"," + g +"," + b +")";
             cells.className="cells";
-            //cells.innerText = ???
+            cells.innerText = r +"," + g +"," + b;
 
             let getDiv = document.getElementsByClassName('tableContentRow')[i];
             getDiv.appendChild(cells);      
         }
     }
+    let button = document.createElement("button");
+    table.appendChild(button);
+}
+
+function highlightCell(e){
+    let cellsArray = document.querySelectorAll(".cells");
+    cellsArray.forEach(e=>{
+        e.addEventListener("click", e=>{
+            e.style.border = "10px solid red";
+        });
+    });
+    
 }
