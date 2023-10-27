@@ -5,6 +5,7 @@ document.addEventListener("DOMContentLoaded", setup)
 function setup () {
     let createButton = document.getElementById('startgame');
     createButton.addEventListener("click", createTable);
+    createButton.addEventListener("click", highlightCell);
 }
 
 function createTable(e){
@@ -37,8 +38,8 @@ function createTable(e){
 function highlightCell(e){
     let cellsArray = document.querySelectorAll(".cells");
     cellsArray.forEach(e=>{
-        e.addEventListener("click", e=>{
-            e.style.border = "10px solid red";
+        e.addEventListener("click", f=>{
+            e.style.border = "2px solid red";
         });
     });
     
