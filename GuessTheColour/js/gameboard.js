@@ -4,7 +4,6 @@ document.addEventListener("DOMContentLoaded", setup)
 
 function setup () {
     let createButton = document.getElementById('startgame');
-    //let table = document.getElementById('tableHere');
     createButton.addEventListener("click", createTable);
 }
 
@@ -20,7 +19,10 @@ function createTable(e){
 
         for(let j = 0; j < rowNum; j++){
             let cells = document.createElement("div");
-            cells.style.backgroundColor="red";
+            let r = Math.floor(Math.random() * 255);
+            let g = Math.floor(Math.random() * 255);
+            let b = Math.floor(Math.random() * 255);
+            cells.style.backgroundColor="rgb(" + r +"," + g +"," + b +")";
             cells.className="cells";
             //cells.innerText = ???
 
