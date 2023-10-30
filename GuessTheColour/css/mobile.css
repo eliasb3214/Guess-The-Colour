@@ -18,5 +18,8 @@
     footer {
         flex-direction: column;
     }
+    #highscore {
+        width: 40%;
+    }
 
 }
