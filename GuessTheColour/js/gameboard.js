@@ -20,9 +20,24 @@ function createTable(e){
 
         for(let j = 0; j < rowNum; j++){
             let cells = document.createElement("div");
-            let r = Math.floor(Math.random() * 255);
-            let g = Math.floor(Math.random() * 255);
-            let b = Math.floor(Math.random() * 255);
+            let difficultyLvl = document.getElementById("difficulty").value;
+            let range;
+            if (difficultyLvl == 0){
+                range = 255;
+            }
+            else if (difficultyLvl == 1){
+                range = 80;
+            }
+            else if (difficultyLvl == 2){
+                range = 40;
+            }
+            else{
+                range = 10;
+            }
+
+            let r = Math.floor(Math.random() * range);
+            let g = Math.floor(Math.random() * range);
+            let b = Math.floor(Math.random() * range);
             cells.style.backgroundColor="rgb(" + r +"," + g +"," + b +")";
             cells.className="cells";
             let domColor;
@@ -38,7 +53,11 @@ function createTable(e){
                 domColor = "blue";
                 cells.classList.add("blueCells");
             }
-            cells.innerText = r +"," + g +"," + b + "\n" + domColor;
+            let text =  r +"," + g +"," + b + "\n" + domColor;
+            let paragraph = document.createElement("p");
+            paragraph.innerText = text;
+            paragraph.style.visibility = "hidden";
+            cells.appendChild(paragraph);
 
             let getDiv = document.getElementsByClassName('tableContentRow')[i];
             getDiv.appendChild(cells);      
