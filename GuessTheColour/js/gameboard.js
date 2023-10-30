@@ -23,7 +23,7 @@ function createTable(e){
             let difficultyLvl = document.getElementById("difficulty").value;
             let range;
             if (difficultyLvl == 0){
-                range = 255;
+                range = 255; // to redo
             }
             else if (difficultyLvl == 1){
                 range = 80;
@@ -56,7 +56,7 @@ function createTable(e){
             let text =  r +"," + g +"," + b + "\n" + domColor;
             let paragraph = document.createElement("p");
             paragraph.innerText = text;
-            paragraph.style.visibility = "hidden";
+            paragraph.classList.add("cheatCode");
             cells.appendChild(paragraph);
 
             let getDiv = document.getElementsByClassName('tableContentRow')[i];
