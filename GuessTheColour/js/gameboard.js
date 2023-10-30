@@ -25,7 +25,17 @@ function createTable(e){
             let b = Math.floor(Math.random() * 255);
             cells.style.backgroundColor="rgb(" + r +"," + g +"," + b +")";
             cells.className="cells";
-            cells.innerText = r +"," + g +"," + b;
+            let domColor;
+            if (r > b || r > g){
+                domColor = "red";
+            }
+            else if (b > r || b > g){
+                domColor = "blue";
+            }
+            else{
+                domColor = "green";
+            }
+            cells.innerText = r +"," + g +"," + b + "\n" + domColor;
 
             let getDiv = document.getElementsByClassName('tableContentRow')[i];
             getDiv.appendChild(cells);      
