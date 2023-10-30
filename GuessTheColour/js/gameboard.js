@@ -26,14 +26,17 @@ function createTable(e){
             cells.style.backgroundColor="rgb(" + r +"," + g +"," + b +")";
             cells.className="cells";
             let domColor;
-            if (r > b || r > g){
+            if (r > b && r > g){
                 domColor = "red";
+                cells.classList.add("redCells");
             }
-            else if (b > r || b > g){
-                domColor = "blue";
+            else if (g > r && g > b){
+                domColor = "green";
+                cells.classList.add("greenCells");
             }
             else{
-                domColor = "green";
+                domColor = "blue";
+                cells.classList.add("blueCells");
             }
             cells.innerText = r +"," + g +"," + b + "\n" + domColor;
 
