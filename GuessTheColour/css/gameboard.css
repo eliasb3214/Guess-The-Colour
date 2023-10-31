@@ -21,3 +21,7 @@
 .selectedCells{
     border:2px solid red;
 }
+
+.cheatCode {
+    visibility: hidden;
+}

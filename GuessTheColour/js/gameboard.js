@@ -6,6 +6,7 @@ function setup () {
     let createButton = document.getElementById('startgame');
     createButton.addEventListener("click", createTable);
     createButton.addEventListener("click", highlightCell);
+    createButton.addEventListener("click", cheatcode);
 }
 
 function createTable(e){
@@ -56,7 +57,7 @@ function createTable(e){
             let text =  r +"," + g +"," + b + "\n" + domColor;
             let paragraph = document.createElement("p");
             paragraph.innerText = text;
-            paragraph.style.visibility = "hidden";
+            paragraph.classList.add("cheatCode");
             cells.appendChild(paragraph);
 
             let getDiv = document.getElementsByClassName('tableContentRow')[i];
@@ -64,6 +65,7 @@ function createTable(e){
         }
     }
     let button = document.createElement("button");
+    button.innerHTML = 'Submit Guesses';
     table.appendChild(button);
 }
 
