@@ -1,6 +1,7 @@
 #gameboard{
     display:flex;
     flex-direction:row;
+    overflow: auto;
 }
 
 .tableContentRow{
@@ -22,6 +23,3 @@
     border:2px solid red;
 }
 
-.cheatCode {
-    visibility: hidden;
-}

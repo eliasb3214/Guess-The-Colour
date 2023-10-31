@@ -6,7 +6,7 @@ function setup () {
     let createButton = document.getElementById('startgame');
     createButton.addEventListener("click", createTable);
     createButton.addEventListener("click", highlightCell);
-    createButton.addEventListener("click", cheatcode);
+    document.body.addEventListener("keydown", cheatcode);
 }
 
 function createTable(e){
