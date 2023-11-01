@@ -4,12 +4,15 @@ document.addEventListener("DOMContentLoaded", setup)
 
 function setup () {
     let createButton = document.getElementById('startgame');
+    document.getElementById('size').addEventListener("input", setup);
+    document.getElementById('playername').addEventListener("input", setup);
     createButton.addEventListener("click", createTable);
     createButton.addEventListener("click", highlightCell);
     document.body.addEventListener("keydown", cheatcode);
 }
 
 function createTable(e){
+    document.getElementById('startgame').disabled = true;
     e.preventDefault();
     let rowNum = document.getElementById('size').value;
     const table = document.getElementById('gameboard');
