@@ -153,6 +153,8 @@ function createTable(e){
     let button = document.createElement("button");
     button.innerHTML = 'Submit Guesses';
     table.appendChild(button);
+
+    //button.addEventListener("click", getScore());
 }
 
 function highlightCell(e){
