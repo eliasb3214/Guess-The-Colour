@@ -13,9 +13,16 @@ function setup()
   {
     button.disabled = true; // if they aren't, start game button is disabled
   }
+
 }
 function endgame() 
 {
   document.getElementById('startgame').disabled = false;
+  completion();
   document.getElementById('gameboard').textContent = undefined;
+}
+
+function changeColour() 
+{
+  document.getElementById('startgame').style.backgroundColor = document.getElementById('color').value;
 }

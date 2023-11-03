@@ -1,3 +1,9 @@
+#highscore {
+    background-color: rgb(212, 208, 208);
+    border-radius: 10px;
+    margin: 0.5em;
+}
+
 #highscore h2 {
     padding: 0.5em;
 }
@@ -10,4 +16,8 @@
 }
 #Score {
     width: 50%;
+}
+
+#completion {
+    text-align: center;
 }

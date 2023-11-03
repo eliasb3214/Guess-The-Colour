@@ -4,6 +4,8 @@ document.addEventListener("DOMContentLoaded", setup)
 
 function setup () {
     let createButton = document.getElementById('startgame');
+    document.getElementById('color').addEventListener('change', changeColour);
+    changeColour();
     document.getElementById('size').addEventListener("input", setup);
     document.getElementById('playername').addEventListener("input", setup);
     createButton.addEventListener("click", createTable);
@@ -155,6 +157,9 @@ function createTable(e){
     button.id = "endgame";
     table.appendChild(button);
     document.getElementById('endgame').addEventListener("click", endgame);
+    document.getElementById('completion').textContent = undefined;
+    
+    
 }
 
 function highlightCell(e){
