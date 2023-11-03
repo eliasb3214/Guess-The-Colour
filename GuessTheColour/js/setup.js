@@ -14,3 +14,8 @@ function setup()
     button.disabled = true; // if they aren't, start game button is disabled
   }
 }
+function endgame() 
+{
+  document.getElementById('startgame').disabled = false;
+  document.getElementById('gameboard').textContent = undefined;
+}
