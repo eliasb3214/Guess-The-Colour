@@ -1,15 +1,31 @@
 "use strict";
 
+/**
+ * this function gives the score of a player
+ * @param {int} numCorrect the number of cells correct in the gameboard
+ * @param {int} numSelected the number of cells selected by the player
+ * @param {int} boardSize the size of the gameboard (number of total cells)
+ * @param {int} difficulty the difficulty of the game, ranges from 0 to 3
+ * @return {int} the score of the player
+ */
 function getScore(numCorrect, numSelected, boardSize, difficulty) 
   {
     const percent = (2 * numCorrect - numSelected) / (boardSize * boardSize);
     return Math.floor(percent * 100 * boardSize * (difficulty + 1));
   }
 
+/**
+ * this function gives the number of cells selected by the player
+ * @return {int} length of selectedCells class
+ */
 function getSelectedCellsAmount(){
   return document.getElementsByClassName("selectedCells").length;
 }
 
+/**
+ * this function gives the number of cells that correspond to the colour that needs to be guessed in the gameboard
+ * @return {int} number of cells corresponding to the given colour in setup
+ */
 function getCorrectCellsAmount(){
   let color = document.getElementById("color").value;
   let selectedCells = document.querySelectorAll(".selectedCells");
@@ -34,6 +50,10 @@ function getCorrectCellsAmount(){
     return correct;
 
 }
+
+/**
+ * this function displays a message containing the percentage of their guesses after someone presses the submit guesses button.
+ */
 function completion() 
 {
   let percentage = completionPercentage();
@@ -53,6 +73,10 @@ function completion()
   document.getElementById('completion').innerText = msg;
 }
 
+/**
+ * this function gives the percentage guessed by the player (note that if a player chooses cells that do not correspond to the given colour to guess, they will be penalized)
+ * @return {int} percentage guessed by the player
+ */
 function completionPercentage() 
 {
   let numCorrect = getCorrectCellsAmount();

@@ -1,4 +1,8 @@
 "use strict";
+
+/**
+ * this function enables the start game button once the player has put valid values in the game setup form
+ */
 function setup() 
 {
   let button = document.getElementById('startgame');
@@ -13,8 +17,11 @@ function setup()
   {
     button.disabled = true; // if they aren't, start game button is disabled
   }
-
 }
+
+/**
+ * this function ends the game once submit guesses has been pressed. It reverts the game back to its original state and displays the completion message.
+ */
 function endgame() 
 {
   document.getElementById('startgame').disabled = false;
@@ -22,6 +29,9 @@ function endgame()
   document.getElementById('gameboard').textContent = undefined;
 }
 
+/**
+ * this function changes the colour of the start game button depending on the colour chosen in the setup
+ */
 function changeColour() 
 {
   document.getElementById('startgame').style.backgroundColor = document.getElementById('color').value;

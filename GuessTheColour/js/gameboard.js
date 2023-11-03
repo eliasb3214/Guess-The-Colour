@@ -2,6 +2,9 @@
 
 document.addEventListener("DOMContentLoaded", setup)
 
+/**
+ * this function  makes use of all the functions created before through event listeners
+ */
 function setup () {
     let createButton = document.getElementById('startgame');
     document.getElementById('color').addEventListener('change', changeColour);
@@ -13,6 +16,9 @@ function setup () {
     document.body.addEventListener("keydown", cheatcode);
 }
 
+/**
+ * this function creates a table once the start game button is pressed
+ */
 function createTable(e){
     document.getElementById('startgame').disabled = true;
     e.preventDefault();
@@ -162,6 +168,9 @@ function createTable(e){
     
 }
 
+/**
+ * this function highlights a cell that has been selected
+ */
 function highlightCell(e){
     let cellsArray = document.querySelectorAll(".cells");
     cellsArray.forEach(e=>{

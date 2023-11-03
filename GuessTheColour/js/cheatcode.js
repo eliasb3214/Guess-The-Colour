@@ -1,4 +1,7 @@
 "use strict";
+/**
+ * this function displays the cheatcode when shift + c keys are pressed
+ */
 function cheatcode(event) 
 {
   if (event.shiftKey && event.keyCode == 67) 

@@ -25,7 +25,7 @@
             <h2>Game Setup</h2>
             <div id="setupdiv">
             <div>
-                <label for="name">Player Name</label>
+                <label for="playername">Player Name</label>
                 <input type="text" minlength="5" pattern="[A-Za-z0-9\s]+" name="name" id="playername" required>
             </div>
             <div>
@@ -33,7 +33,7 @@
                 <input type="number" id = "size" name="size" min="3" max="7" required>
             </div>
             <div>
-                <label for="colour">Colour</label>
+                <label for="color">Colour</label>
                 <select id = "color">
                     <option value="red">Red</option>
                     <option value="blue">Blue</option>
@@ -42,7 +42,7 @@
             </div>
             <div>
                 <label for="difficulty">Difficulty</label>
-                <input type="range" name="difficulty" min="0" max="3" required id="difficulty">
+                <input type="range" name="difficulty" min="0" max="3" id="difficulty">
             </div>
         </div>
             <button name="start game" type="submit" value="Start Game" id="startgame" disabled>Start Game!</button>
