@@ -34,7 +34,6 @@ function getCorrectCellsAmount(){
     return correct;
 
 }
-
 function completion() 
 {
   let percentage = completionPercentage();
@@ -78,7 +77,7 @@ function completionPercentage()
 
   if (getSelectedCellsAmount() != numCorrect) 
   {
-    percentage = percentage - (getSelectedCellsAmount()*0.1);
+    percentage = percentage - ( (getSelectedCellsAmount()-numCorrect)*0.1);
       if (percentage < 0) 
       {
         percentage = 0;
