@@ -51,6 +51,86 @@ function getCorrectCellsAmount(){
 
 }
 
+function sendScore(){
+  let size = document.getElementById("size").value;
+  let difficulty = document.getElementById("difficulty").value;
+  let playerName = document.getElementById("playername").value;
+  let score = getScore(getCorrectCellsAmount(), getSelectedCellsAmount(), size, difficulty);
+
+  //final arrays to send to localStorage
+  let highScores = [];
+  let namesList = [];
+  //first copy previous scores & names
+  if (localStorage.length!=0){
+    highScores = (JSON.parse(localStorage.getItem(localStorage.key(0))));
+    namesList = (JSON.parse(localStorage.getItem(localStorage.key(1))));
+}
+
+  //do not allow more than 5 highscores (top 5)
+ if (highScores.length !== 5){
+    highScores.push(score);
+    namesList.push(playerName);
+    let paragraph = document.createElement("p");
+    let paragraph2 = document.createElement("p");
+    let scores = document.getElementById("Score");
+    let names = document.getElementById("playerName");
+    paragraph.innerText = score;
+    scores.appendChild(paragraph);
+    paragraph2.innerText = playerName;
+    names.appendChild(paragraph2);
+ }
+
+  localStorage.clear();
+  localStorage.setItem("highScores", JSON.stringify(highScores));
+  localStorage.setItem("namesList", JSON.stringify(namesList));
+}
+
+function getPreviousScores(){
+  if (localStorage.length!=0){
+    //final arrays to send to localStorage
+    let highScores = [];
+    let namesList = [];
+    //first copy previous scores & names
+
+      highScores = (JSON.parse(localStorage.getItem(localStorage.key(0))));
+      namesList = (JSON.parse(localStorage.getItem(localStorage.key(1))));
+      ascendingOrder(highScores,namesList);
+
+  for (let i = 0; i < highScores.length; i++){
+    let paragraph = document.createElement("p");
+    let paragraph2 = document.createElement("p");
+    let scores = document.getElementById("Score");
+    let names = document.getElementById("playerName");
+    paragraph.innerText = highScores[i];
+    scores.appendChild(paragraph);
+    paragraph2.innerText = namesList[i];
+    names.appendChild(paragraph2);
+}
+}
+}
+
+function ascendingOrder(highScores, nameList){
+
+  for (let i = 0; i<highScores.length; i++){
+    for (let j = i; j < highScores.length; j++){
+      let temp1 = highScores[i];
+      let temp2 = nameList[i];
+      if (highScores[i] > highScores[j]){
+        highScores[i] = highScores[j];
+        highScores[j] = temp1;
+        nameList[i] = nameList[j];
+        nameList[j] = temp2;
+      }
+    }
+  }
+}
+
+
+function descendingOrder(highScores, nameList){ //not sure if this works yet, though it has to be in ascending order first for this to work
+    highScores.reverse();
+    nameList.reverse();
+}
+
 /**
  * this function displays a message containing the percentage of their guesses after someone presses the submit guesses button.
  */
