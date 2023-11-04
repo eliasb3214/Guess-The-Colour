@@ -25,6 +25,7 @@ function setup()
 function endgame() 
 {
   document.getElementById('startgame').disabled = false;
+  sendScore();
   completion();
   document.getElementById('gameboard').textContent = undefined;
 }

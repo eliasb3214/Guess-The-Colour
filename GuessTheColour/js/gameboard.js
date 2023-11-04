@@ -14,6 +14,7 @@ function setup () {
     createButton.addEventListener("click", createTable);
     createButton.addEventListener("click", highlightCell);
     document.body.addEventListener("keydown", cheatcode);
+    getPreviousScores();
 }
 
 /**
