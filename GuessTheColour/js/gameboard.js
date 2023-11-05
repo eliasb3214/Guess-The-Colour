@@ -16,11 +16,7 @@ function setup () {
     document.body.addEventListener("keydown", cheatcode);
     getPreviousScores();
     //clear high scores
-    document.getElementById("clear").addEventListener("click", (e)=>{
-        localStorage.clear();
-        document.querySelector('#Score').textContent = undefined;
-        document.querySelector('#playerName').textContent = undefined;
-    })
+    clearScores();
     ascendingOrder();
 }
 
@@ -53,93 +49,42 @@ function createTable(e){
                 g = Math.floor(Math.random() * 255);
                 b = Math.floor(Math.random() * 255);
             }
-            else if (difficultyLvl == 1){
+            else {
+                let limit = 0;
+                if (difficultyLvl === 1){
+                    limit = 40;
+                }
+                else if (difficultyLvl === 2){
+                    limit = 10;
+                }
+                else{
+                    limit = 5;
+                }
                 range1 = Math.floor(Math.random() * 255);
                 r = range1;
                 if(r == 255){
-                    range1 = 255-40;
+                    range1 = 255-limit;
                     range2 = 255;
                     g = Math.floor(Math.random() * (range2-range1+1) +  range1);
                     b = Math.floor(Math.random() * (range2-range1+1) +  range1);
                 }
-                else if (r > (255-40)){
-                    range1-=40;
+                else if (r > (255-limit)){
+                    range1-=limit;
                     range2 = 255;
                     g = Math.floor(Math.random() * (range2-range1+1) +  range1);
                     b = Math.floor(Math.random() * (range2-range1+1) +  range1);
                 }
 
-                else if (r-40 <= 0){
-                    range1 +=40;
+                else if (r-limit <= 0){
+                    range1 +=limit;
                     g = Math.floor(Math.random() * (range1));
                     b = Math.floor(Math.random() * (range1));
                 }
                 
                 else{
                     let range3 = range1;
-                    range1 = range3-40;
-                    range2 = range3+40;
-                    g = Math.floor(Math.random() * (range2-range1+1) + range1);
-                    b = Math.floor(Math.random() * (range2-range1+1) + range1);
-                }
-            }
-            
-            else if (difficultyLvl == 2){
-                range1 = Math.floor(Math.random() * 255);
-                r = range1;
-                if(r == 255){
-                    range1 = 255-10;
-                    range2 = 255;
-                    g = Math.floor(Math.random() * (range2-range1+1) +  range1);
-                    b = Math.floor(Math.random() * (range2-range1+1) +  range1);
-                }
-                else if (r > (255-10)){
-                    range1-=10;
-                    range2 = 255;
-                    g = Math.floor(Math.random() * (range2-range1+1) +  range1);
-                    b = Math.floor(Math.random() * (range2-range1+1) +  range1);
-                }
-
-                else if (r-10 <= 0){
-                    range1 +=10;
-                    g = Math.floor(Math.random() * (range1));
-                    b = Math.floor(Math.random() * (range1));
-                }
-                
-                else{
-                    let range3 = range1;
-                    range1 =range3- 10;
-                    range2 = range3+10;
-                    g = Math.floor(Math.random() * (range2-range1+1) + range1);
-                    b = Math.floor(Math.random() * (range2-range1+1) + range1);
-                }
-            }
-            else{
-                range1 = Math.floor(Math.random() * 255);
-                r = range1;
-                if(r == 255){
-                    range1 = 255-5;
-                    range2 = 255;
-                    g = Math.floor(Math.random() * (range2-range1+1) +  range1);
-                    b = Math.floor(Math.random() * (range2-range1+1) +  range1);
-                }
-                else if (r > (255-5)){
-                    range1-=5;
-                    range2 = 255;
-                    g = Math.floor(Math.random() * (range2-range1+1) +  range1);
-                    b = Math.floor(Math.random() * (range2-range1+1) +  range1);
-                }
-
-                else if (r-5 <= 0){
-                    range1 +=5;
-                    g = Math.floor(Math.random() * (range1));
-                    b = Math.floor(Math.random() * (range1));
-                }
-                
-                else{
-                    let range3 = range1;
-                    range1 =range3-5;
-                    range2 = range3+5;
+                    range1 = range3-limit;
+                    range2 = range3+limit;
                     g = Math.floor(Math.random() * (range2-range1+1) + range1);
                     b = Math.floor(Math.random() * (range2-range1+1) + range1);
                 }

@@ -51,6 +51,10 @@ function getCorrectCellsAmount(){
 
 }
 
+/**
+ * this function sends the score to the score board when the user is done guessing. If there is already a top 5, the score must be greater than
+ * what currently exists in the score board for it to be sent.
+ */
 function sendScore(){
   let size = document.getElementById("size").value;
   let difficulty = document.getElementById("difficulty").value;
@@ -83,22 +87,13 @@ function sendScore(){
  document.querySelector('#Score').textContent = undefined;
  document.querySelector('#playerName').textContent = undefined;
  
- for (let i = 0; i < highScores.length; i++){
-   let paragraph = document.createElement("p");
-   let paragraph2 = document.createElement("p");
-   let scores = document.getElementById("Score");
-   let names = document.getElementById("playerName");
-   paragraph.innerText = highScores[i];
-   scores.appendChild(paragraph);
-   paragraph2.innerText = namesList[i];
-   names.appendChild(paragraph2);
-}
- 
-  localStorage.clear();
-  localStorage.setItem("highScores", JSON.stringify(highScores));
-  localStorage.setItem("namesList", JSON.stringify(namesList));
+  createHighScore(highScores,namesList);
+  replaceLocalStorage(highScores, namesList);
 }
 
+/**
+ * this function is used to check if there were already previous scores stored in localStorage. If yes, then add them to the score board.
+ */
 function getPreviousScores(){
   if (localStorage.length!=0){
     //final arrays to send to localStorage
@@ -110,19 +105,15 @@ function getPreviousScores(){
       namesList = (JSON.parse(localStorage.getItem(localStorage.key(1))));
       descendingOrder(highScores,namesList);
 
-  for (let i = 0; i < highScores.length; i++){
-    let paragraph = document.createElement("p");
-    let paragraph2 = document.createElement("p");
-    let scores = document.getElementById("Score");
-    let names = document.getElementById("playerName");
-    paragraph.innerText = highScores[i];
-    scores.appendChild(paragraph);
-    paragraph2.innerText = namesList[i];
-    names.appendChild(paragraph2);
-}
+    createHighScore(highScores, namesList);
 }
 }
 
+/**
+ * this function take sorts arrays in descending order.
+ * @param {*} highScores takes the array of high scores and sorts it in descending order
+ * @param {*} nameList takes the array of lists and gets sorted according to the high scores
+ */
 function descendingOrder(highScores, nameList){
 
   for (let i = 0; i<highScores.length; i++){
@@ -139,7 +130,9 @@ function descendingOrder(highScores, nameList){
   }
 }
 
-
+/**
+ * this function does the opposite of descendingOrder()
+ */
 function ascendingOrder(){
     let highScores = [];
     let namesList = [];
@@ -155,17 +148,8 @@ function ascendingOrder(){
       descendingOrder(highScores,namesList);
       highScores.reverse();
       namesList.reverse();
-      for (let i = 0; i < highScores.length; i++){
-        let paragraph = document.createElement("p");
-        let paragraph2 = document.createElement("p");
-        let scores = document.getElementById("Score");
-        let names = document.getElementById("playerName");
-        paragraph.innerText = highScores[i];
-        scores.appendChild(paragraph);
-        paragraph2.innerText = namesList[i];
-        names.appendChild(paragraph2);
-      }
-    });
+      createHighScore(highScores, namesList);
+      });
 };
 
 /**
@@ -226,4 +210,44 @@ function completionPercentage()
   }
 
   return percentage;
+}
+
+/**
+ * this function sends new data to the localStorage (replaces completely)
+ * @param {*} highScores the array of high scores which will get sent to the localStorage 
+ * @param {*} namesList the array of names associated with the high scores which will also get sent to the localStorage
+ */
+function replaceLocalStorage(highScores, namesList){
+  localStorage.clear();
+  localStorage.setItem("highScores", JSON.stringify(highScores));
+  localStorage.setItem("namesList", JSON.stringify(namesList));
+}
+
+/**
+ * this function clears the localStorage from previous data (high scores and names), and resets the score board
+ */
+function clearScores(){
+  document.getElementById("clear").addEventListener("click", (e)=>{
+    localStorage.clear();
+    document.querySelector('#Score').textContent = undefined;
+    document.querySelector('#playerName').textContent = undefined;
+  })
+}
+
+/**
+ * this function creates the elements in the score board with the names and their high scores
+ * @param {*} highScores the array of high scores needed to add them to the score board
+ * @param {*} namesList the array of names needed to add them to the score board
+ */
+function createHighScore(highScores, namesList){
+  for (let i = 0; i < highScores.length; i++){
+    let paragraph = document.createElement("p");
+    let paragraph2 = document.createElement("p");
+    let scores = document.getElementById("Score");
+    let names = document.getElementById("playerName");
+    paragraph.innerText = highScores[i];
+    scores.appendChild(paragraph);
+    paragraph2.innerText = namesList[i];
+    names.appendChild(paragraph2);
+ }
 }
