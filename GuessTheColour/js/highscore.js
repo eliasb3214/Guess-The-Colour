@@ -99,12 +99,12 @@ function getPreviousScores(){
     //final arrays to send to localStorage
     let highScores = [];
     let namesList = [];
+
     //first copy previous scores & names
+    highScores = (JSON.parse(localStorage.getItem(localStorage.key(0))));
+    namesList = (JSON.parse(localStorage.getItem(localStorage.key(1))));
 
-      highScores = (JSON.parse(localStorage.getItem(localStorage.key(0))));
-      namesList = (JSON.parse(localStorage.getItem(localStorage.key(1))));
-      descendingOrder(highScores,namesList);
-
+    descendingOrder(highScores,namesList);
     createHighScore(highScores, namesList);
 }
 }

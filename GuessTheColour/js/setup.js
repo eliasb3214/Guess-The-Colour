@@ -39,5 +39,6 @@ function endgame()
  */
 function changeColour() 
 {
+  document.getElementById('color').addEventListener('change', changeColour);
   document.getElementById('startgame').style.backgroundColor = document.getElementById('color').value;
 }

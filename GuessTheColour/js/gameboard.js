@@ -7,15 +7,13 @@ document.addEventListener("DOMContentLoaded", setup)
  */
 function setup () {
     let createButton = document.getElementById('startgame');
-    document.getElementById('color').addEventListener('change', changeColour);
-    changeColour();
-    document.getElementById('size').addEventListener("input", setup);
-    document.getElementById('playername').addEventListener("input", setup);
     createButton.addEventListener("click", createTable);
     createButton.addEventListener("click", highlightCell);
+    document.getElementById('size').addEventListener("input", setup);
+    document.getElementById('playername').addEventListener("input", setup);
     document.body.addEventListener("keydown", cheatcode);
+    changeColour();
     getPreviousScores();
-    //clear high scores
     clearScores();
     ascendingOrder();
 }

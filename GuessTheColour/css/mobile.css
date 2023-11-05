@@ -1,25 +1,33 @@
-@media (max-width: 300px) 
+@media (max-width: 650px) 
 {
     p {
-        font-size: 0.8em;
+        font-size: 5px;
     }
-    #header {
-        font-size: 1.5em;
-    }
-    #setup {
+
+    #setupdiv {
         flex-direction: column;
         align-items: center;
-        text-align: center;
-        gap: 0;
+        font-size:15px;
     }
-    .button {
-        width: 70%;
+
+    #highscore {
+        width: 20%;
     }
+
+    #h2header {
+        font-size:10px;
+    }
+
     footer {
         flex-direction: column;
     }
-    #highscore {
-        width: 40%;
+
+    footer p{
+        font-size:15px;
+    }
+
+    #clear{
+        width:50px;
     }
 
 }
