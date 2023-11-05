@@ -73,13 +73,13 @@ function sendScore(){
  }
  else{
       //only allow to push score if it is greater than the smallest one 
-      ascendingOrder(highScores,namesList);
-      if (score > highScores[0]){
-        highScores[0] = score;
-        namesList[0] = playerName;
+      descendingOrder(highScores,namesList);
+      if (score > highScores[highScores.length-1]){
+        highScores[highScores.length-1] = score;
+        namesList[namesList.length-1] = playerName;
       }
  }
- ascendingOrder(highScores,namesList);
+ descendingOrder(highScores,namesList);
  document.querySelector('#Score').textContent = undefined;
  document.querySelector('#playerName').textContent = undefined;
  
@@ -108,7 +108,7 @@ function getPreviousScores(){
 
       highScores = (JSON.parse(localStorage.getItem(localStorage.key(0))));
       namesList = (JSON.parse(localStorage.getItem(localStorage.key(1))));
-      ascendingOrder(highScores,namesList);
+      descendingOrder(highScores,namesList);
 
   for (let i = 0; i < highScores.length; i++){
     let paragraph = document.createElement("p");
@@ -123,13 +123,13 @@ function getPreviousScores(){
 }
 }
 
-function ascendingOrder(highScores, nameList){
+function descendingOrder(highScores, nameList){
 
   for (let i = 0; i<highScores.length; i++){
     for (let j = i; j < highScores.length; j++){
       let temp1 = highScores[i];
       let temp2 = nameList[i];
-      if (highScores[i] > highScores[j]){
+      if (highScores[i] < highScores[j]){
         highScores[i] = highScores[j];
         highScores[j] = temp1;
         nameList[i] = nameList[j];
@@ -140,7 +140,7 @@ function ascendingOrder(highScores, nameList){
 }
 
 
-function descendingOrder(){
+function ascendingOrder(){
     let highScores = [];
     let namesList = [];
 
@@ -152,7 +152,7 @@ function descendingOrder(){
         highScores = (JSON.parse(localStorage.getItem(localStorage.key(0))));
         namesList = (JSON.parse(localStorage.getItem(localStorage.key(1))));
     }
-      ascendingOrder(highScores,namesList);
+      descendingOrder(highScores,namesList);
       highScores.reverse();
       namesList.reverse();
       for (let i = 0; i < highScores.length; i++){

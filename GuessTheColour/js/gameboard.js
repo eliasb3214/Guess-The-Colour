@@ -21,7 +21,7 @@ function setup () {
         document.querySelector('#Score').textContent = undefined;
         document.querySelector('#playerName').textContent = undefined;
     })
-    descendingOrder();
+    ascendingOrder();
 }
 
 /**
