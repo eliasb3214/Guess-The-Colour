@@ -29,6 +29,10 @@ function setup () {
  */
 function createTable(e){
     document.getElementById('startgame').disabled = true;
+    document.getElementById("playername").disabled = true;
+    document.getElementById("size").disabled = true;
+    document.getElementById("color").disabled = true;
+    document.getElementById("difficulty").disabled = true;
     e.preventDefault();
     let rowNum = document.getElementById('size').value;
     const table = document.getElementById('gameboard');

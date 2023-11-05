@@ -25,6 +25,10 @@ function setup()
 function endgame() 
 {
   document.getElementById('startgame').disabled = false;
+  document.getElementById("playername").disabled = false;
+  document.getElementById("size").disabled = false;
+  document.getElementById("color").disabled = false;
+  document.getElementById("difficulty").disabled = false;
   sendScore();
   completion();
   document.getElementById('gameboard').textContent = undefined;
