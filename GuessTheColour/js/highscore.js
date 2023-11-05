@@ -70,22 +70,29 @@ function sendScore(){
  if (highScores.length !== 5){
     highScores.push(score);
     namesList.push(playerName);
-    ascendingOrder(highScores,namesList);
-
-    document.querySelector('#Score').textContent = undefined;
-    document.querySelector('#playerName').textContent = undefined;
-    
-    for (let i = 0; i < highScores.length; i++){
-      let paragraph = document.createElement("p");
-      let paragraph2 = document.createElement("p");
-      let scores = document.getElementById("Score");
-      let names = document.getElementById("playerName");
-      paragraph.innerText = highScores[i];
-      scores.appendChild(paragraph);
-      paragraph2.innerText = namesList[i];
-      names.appendChild(paragraph2);
-  }
  }
+ else{
+      //only allow to push score if it is greater than the smallest one 
+      ascendingOrder(highScores,namesList);
+      if (score > highScores[0]){
+        highScores[0] = score;
+        namesList[0] = playerName;
+      }
+ }
+ ascendingOrder(highScores,namesList);
+ document.querySelector('#Score').textContent = undefined;
+ document.querySelector('#playerName').textContent = undefined;
+ 
+ for (let i = 0; i < highScores.length; i++){
+   let paragraph = document.createElement("p");
+   let paragraph2 = document.createElement("p");
+   let scores = document.getElementById("Score");
+   let names = document.getElementById("playerName");
+   paragraph.innerText = highScores[i];
+   scores.appendChild(paragraph);
+   paragraph2.innerText = namesList[i];
+   names.appendChild(paragraph2);
+}
  
   localStorage.clear();
   localStorage.setItem("highScores", JSON.stringify(highScores));
@@ -133,8 +140,7 @@ function ascendingOrder(highScores, nameList){
 }
 
 
-function descendingOrder(){ //not sure if this works yet, though it has to be in ascending order first for this to work
-    //final arrays to send to localStorage
+function descendingOrder(){
     let highScores = [];
     let namesList = [];
 
