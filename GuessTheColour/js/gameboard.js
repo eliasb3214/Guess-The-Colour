@@ -15,6 +15,12 @@ function setup () {
     createButton.addEventListener("click", highlightCell);
     document.body.addEventListener("keydown", cheatcode);
     getPreviousScores();
+    //clear high scores
+    document.getElementById("clear").addEventListener("click", (e)=>{
+        localStorage.clear();
+        document.querySelector('#Score').textContent = undefined;
+        document.querySelector('#playerName').textContent = undefined;
+    })
 }
 
 /**

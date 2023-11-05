@@ -70,16 +70,23 @@ function sendScore(){
  if (highScores.length !== 5){
     highScores.push(score);
     namesList.push(playerName);
-    let paragraph = document.createElement("p");
-    let paragraph2 = document.createElement("p");
-    let scores = document.getElementById("Score");
-    let names = document.getElementById("playerName");
-    paragraph.innerText = score;
-    scores.appendChild(paragraph);
-    paragraph2.innerText = playerName;
-    names.appendChild(paragraph2);
- }
+    ascendingOrder(highScores,namesList);
 
+    document.querySelector('#Score').textContent = undefined;
+    document.querySelector('#playerName').textContent = undefined;
+    
+    for (let i = 0; i < highScores.length; i++){
+      let paragraph = document.createElement("p");
+      let paragraph2 = document.createElement("p");
+      let scores = document.getElementById("Score");
+      let names = document.getElementById("playerName");
+      paragraph.innerText = highScores[i];
+      scores.appendChild(paragraph);
+      paragraph2.innerText = namesList[i];
+      names.appendChild(paragraph2);
+  }
+ }
+ 
   localStorage.clear();
   localStorage.setItem("highScores", JSON.stringify(highScores));
   localStorage.setItem("namesList", JSON.stringify(namesList));

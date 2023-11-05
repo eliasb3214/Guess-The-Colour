@@ -68,3 +68,12 @@ section h1{
 .cheatCode{
     visibility: hidden;
 }
+
+#hsHeaders{
+    display:flex;
+    flex-direction:row;
+}
+
+#hsHeaders p {
+    flex:1;
+}
