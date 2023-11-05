@@ -133,10 +133,34 @@ function ascendingOrder(highScores, nameList){
 }
 
 
-function descendingOrder(highScores, nameList){ //not sure if this works yet, though it has to be in ascending order first for this to work
-    highScores.reverse();
-    nameList.reverse();
-}
+function descendingOrder(){ //not sure if this works yet, though it has to be in ascending order first for this to work
+    //final arrays to send to localStorage
+    let highScores = [];
+    let namesList = [];
+
+    let header = document.getElementById("h2header");
+    header.addEventListener("click", (e)=>{
+      document.querySelector('#Score').textContent = undefined;
+      document.querySelector('#playerName').textContent = undefined;
+      if (localStorage.length!=0){
+        highScores = (JSON.parse(localStorage.getItem(localStorage.key(0))));
+        namesList = (JSON.parse(localStorage.getItem(localStorage.key(1))));
+    }
+      ascendingOrder(highScores,namesList);
+      highScores.reverse();
+      namesList.reverse();
+      for (let i = 0; i < highScores.length; i++){
+        let paragraph = document.createElement("p");
+        let paragraph2 = document.createElement("p");
+        let scores = document.getElementById("Score");
+        let names = document.getElementById("playerName");
+        paragraph.innerText = highScores[i];
+        scores.appendChild(paragraph);
+        paragraph2.innerText = namesList[i];
+        names.appendChild(paragraph2);
+      }
+    });
+};
 
 /**
  * this function displays a message containing the percentage of their guesses after someone presses the submit guesses button.
