@@ -49,11 +49,11 @@ function createTable(e){
             }
             else {
                 let limit = 0;
-                if (difficultyLvl === 1){
+                if (difficultyLvl == 1){
                     limit = 40;
                 }
-                else if (difficultyLvl === 2){
-                    limit = 10;
+                else if (difficultyLvl == 2){
+                    limit = 20;
                 }
                 else{
                     limit = 5;
